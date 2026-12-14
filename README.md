@@ -218,8 +218,12 @@ Distribuído sob a licença MIT. Consulte o arquivo `LICENSE` para obter mais in
 
 ---
 
-\<p align="center">
-&#x20; Desenvolvido para a Feira de Ciências.
-&#x20; \<br />
+---
+
+<p align="center">
+  Desenvolvido para a Feira de Ciências.
+  <br>
+  <strong>VitaTriagem © 2026</strong>
+</p>
 &#x20; \<strong>VitaTriagem © 2026\</strong>
 \</p>
