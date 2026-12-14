@@ -225,5 +225,4 @@ Distribuído sob a licença MIT. Consulte o arquivo `LICENSE` para obter mais in
   <br>
   <strong>VitaTriagem © 2026</strong>
 </p>
-&#x20; \<strong>VitaTriagem © 2026\</strong>
-\</p>
+
