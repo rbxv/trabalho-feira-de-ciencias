@@ -294,5 +294,4 @@ Desenvolvido para a **Feira de Ciências • 2026**.
 <p align="center">
   <strong>VitaTriagem © 2026</strong>
   <br />
-  <sub>Organização, tecnologia e cuidado.</sub>
 </p>
