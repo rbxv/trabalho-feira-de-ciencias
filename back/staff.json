@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "nome": "Dra. Ana Souza",
+    "especialidade": "Cl?nica Geral",
+    "crm": "CRM-SP 123456",
+    "sala": "Consult?rio 01",
+    "telefone": "(11) 90000-0001",
+    "turno": "Manh?",
+    "observacoes": "Atendimento inicial e triagem avan?ada.",
+    "status": "plantao",
+    "ativo": true
+  },
+  {
+    "id": 2,
+    "nome": "Dr. Carlos Lima",
+    "especialidade": "Ortopedia",
+    "crm": "CRM-SP 654321",
+    "sala": "Sala 02",
+    "telefone": "(11) 90000-0002",
+    "turno": "Tarde",
+    "observacoes": "Retorno ?s 14h.",
+    "status": "pausa",
+    "ativo": false
+  },
+  {
+    "id": 3,
+    "nome": "Dra. Mariana Alves",
+    "especialidade": "Pediatria",
+    "crm": "CRM-SP 789012",
+    "sala": "Consult?rio 03",
+    "telefone": "(11) 90000-0003",
+    "turno": "Integral",
+    "observacoes": "Prefer?ncia por atendimentos pedi?tricos.",
+    "status": "plantao",
+    "ativo": true
+  },
+  {
+    "id": 4,
+    "nome": "Dr. Rafael Mendes",
+    "especialidade": "Cardiologia",
+    "crm": "CRM-SP 345678",
+    "sala": "Sala 04",
+    "telefone": "(11) 90000-0004",
+    "turno": "Manh?",
+    "observacoes": "Foco em dor tor?cica e urg?ncias cardiovasculares.",
+    "status": "plantao",
+    "ativo": true
+  },
+  {
+    "id": 5,
+    "nome": "Dra. Juliana Rocha",
+    "especialidade": "Enfermagem / Triagem",
+    "crm": "COREN-SP 112233",
+    "sala": "Triagem 01",
+    "telefone": "(11) 90000-0005",
+    "turno": "Noite",
+    "observacoes": "Respons?vel pela triagem inicial noturna.",
+    "status": "plantao",
+    "ativo": true
+  },
+  {
+    "id": 6,
+    "nome": "Dr. Pedro Henrique Santos",
+    "especialidade": "Cl?nica Geral",
+    "crm": "CRM-SP 901234",
+    "sala": "Consult?rio 05",
+    "telefone": "(11) 90000-0006",
+    "turno": "Tarde",
+    "observacoes": "Atendimento ambulatorial.",
+    "status": "ausente",
+    "ativo": false
+  },
+  {
+    "id": 7,
+    "nome": "Dra. Beatriz Nogueira",
+    "especialidade": "Neurologia",
+    "crm": "CRM-SP 456789",
+    "sala": "Sala 06",
+    "telefone": "(11) 90000-0007",
+    "turno": "Manh?",
+    "observacoes": "Avalia??o de cefaleia e sintomas neurol?gicos.",
+    "status": "pausa",
+    "ativo": false
+  },
+  {
+    "id": 8,
+    "nome": "Dr. Lucas Ferreira",
+    "especialidade": "Dermatologia",
+    "crm": "CRM-SP 567890",
+    "sala": "Consult?rio 07",
+    "telefone": "(11) 90000-0008",
+    "turno": "Integral",
+    "observacoes": "Atendimentos eletivos e urg?ncias dermatol?gicas.",
+    "status": "ausente",
+    "ativo": false
+  }
+]

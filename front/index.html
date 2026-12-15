@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - VitaTriagem</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg: #f4f8fc;
+            --ink: #17324d;
+            --muted: #5f7288;
+            --line: #d9e5f2;
+            --panel: #ffffff;
+            --accent: #1f6fb2;
+            --accent-dark: #155a93;
+            --soft: #edf5fb;
+            --danger: #b24545;
+            --ok: #1d7a57;
+            --shadow: 0 18px 40px rgba(19, 51, 86, 0.08);
+            --radius: 20px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            display: block !important;
+            margin: 0;
+            min-height: 100vh;
+            padding: 0 !important;
+            background:
+                radial-gradient(circle at top left, rgba(31, 111, 178, 0.14), transparent 28%),
+                linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+            color: var(--ink);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .page-shell {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+        .page-header {
+            background: linear-gradient(135deg, #0f4c81 0%, #1f6fb2 58%, #4f93c9 100%);
+            color: #fff;
+            border-radius: 28px;
+            padding: 28px 30px;
+            box-shadow: 0 20px 45px rgba(15, 76, 129, 0.2);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        .brand {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .brand-mark {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            font-weight: 700;
+            flex: 0 0 auto;
+        }
+        .eyebrow {
+            margin: 0 0 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 12px;
+            opacity: 0.84;
+        }
+        .page-header h1 {
+            margin: 0;
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.1;
+        }
+        .header-subtitle {
+            margin: 10px 0 0;
+            max-width: 720px;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .top-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .top-link {
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+        .top-link:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+        .top-link.primary { background: #fff; color: var(--accent-dark); border-color: #fff; }
+
+        .card {
+            width: 100% !important;
+            max-width: 720px !important;
+            margin: 0 auto !important;
+            text-align: center;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 40px 28px !important;
+            box-shadow: var(--shadow);
+        }
+        .card h2 {
+            margin: 0 0 10px;
+            color: var(--ink);
+            font-size: 28px;
+        }
+        .card .lead {
+            color: var(--muted);
+            margin: 0 0 28px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .menu-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        .btn {
+            padding: 16px 20px;
+            font-size: 17px;
+            font-weight: 700;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+            width: 100%;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(23, 50, 77, 0.12); }
+        .btn-primary { background: var(--accent); }
+        .btn-primary:hover { background: var(--accent-dark); }
+        .btn-secondary { background: #5f7f99; }
+        .btn-secondary:hover { background: #4f6d86; }
+        .btn-tertiary { background: #7893a8; }
+        .btn-tertiary:hover { background: #67839a; }
+
+        /* Modal / cadastro */
+        #modal-cadastro { text-align: left; }
+        #modal-cadastro h2 { text-align: center; margin-bottom: 18px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 700; color: #36516d; font-size: 14px; }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cfdae6;
+            border-radius: 10px;
+            font-size: 15px;
+            color: var(--ink);
+            background: #fbfdff;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8eb5d8;
+            box-shadow: 0 0 0 4px rgba(31, 111, 178, 0.08);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .lista-opcoes {
+            max-height: 240px;
+            overflow-y: auto;
+            border: 1px solid #cfdae6;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #fbfdff;
+        }
+        .item-opcao { margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .item-opcao label { font-weight: 500; color: var(--ink); cursor: pointer; }
+        .campo-outro { display: none; margin-top: 10px; }
+        .pergunta-alerta {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: #fff3f3;
+            border: 1px solid #f2caca;
+            border-radius: 10px;
+        }
+        .pergunta-alerta p { margin: 0; font-size: 14px; }
+        .botoes-sim-nao { display: flex; gap: 10px; margin-top: 12px; }
+        .btn-sim, .btn-nao {
+            flex: 1;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-sim { background: #c94b4b; }
+        .btn-nao { background: #6b7f90; }
+        .botoes-navegacao { margin-top: 22px; display: flex; gap: 12px; }
+        .btn-voltar, .btn-confirmar {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #fff;
+        }
+        .btn-voltar { background: #7a8ea0; }
+        .btn-confirmar { background: #1f9d63; }
+        .btn-confirmar:hover { background: #188152; }
+
+        @media (max-width: 720px) {
+            .page-header { flex-direction: column; padding: 24px 20px; }
+            .top-actions { width: 100%; justify-content: stretch; }
+            .top-link { flex: 1; text-align: center; }
+            .card { padding: 28px 20px !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="brand">
+                <div class="brand-mark">+</div>
+                <div>
+                    <p class="eyebrow">VitaTriagem • Secretaria de Saúde</p>
+                    <h1>Autoatendimento</h1>
+                    <p class="header-subtitle">Selecione uma opção para iniciar o atendimento, acompanhar o plantão médico ou visualizar o painel de chamadas.</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <a class="top-link" href="senhas.html">Painel de Senhas</a>
+                <a class="top-link primary" href="plantao.html">Plantão Médico</a>
+            </div>
+        </header>
+
+        <main class="card">
+            <div id="menu-principal">
+                <h2>Bem-vindo ao VitaTriagem</h2>
+                <p class="lead">Escolha o serviço desejado para continuar.</p>
+                <div class="menu-actions">
+                    <button onclick="abrirCadastro()" class="btn btn-primary">Iniciar Triagem</button>
+                    <button onclick="window.location.href='plantao.html'" class="btn btn-secondary">Plantão Médico</button>
+                    <button onclick="window.location.href='senhas.html'" class="btn btn-tertiary">Painel de Senhas</button>
+                </div>
+            </div>
+
+            <div id="modal-cadastro" style="display: none;">
+                <h2>Identificação</h2>
+
+                <div class="form-group">
+                    <label for="input-nome">Nome completo</label>
+                    <input type="text" id="input-nome" placeholder="Digite seu nome completo">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="input-idade">Idade</label>
+                        <input type="number" id="input-idade" min="0" max="120" placeholder="Ex.: 35">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-genero">Gênero</label>
+                        <select id="input-genero">
+                            <option value="">Selecione</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Feminino">Feminino</option>
+                            <option value="Outro">Outro</option>
+                            <option value="Prefiro não informar">Prefiro não informar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p style="margin: 4px 0 0; color: #61788d; font-size: 14px;">Na próxima etapa você poderá selecionar seus sintomas.</p>
+
+                <div class="botoes-navegacao">
+                    <button id="btn-voltar-menu" type="button" onclick="voltarMenu()" class="btn-voltar">Voltar</button>
+                    <button type="button" onclick="continuarParaSintomas()" class="btn-confirmar">Continuar</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function abrirCadastro() {
+            document.getElementById('menu-principal').style.display = 'none';
+            document.getElementById('modal-cadastro').style.display = 'block';
+            // Pré-preenche caso o usuário esteja voltando da tela de sintomas
+            const nomeSalvo = sessionStorage.getItem('pacienteNome');
+            const idadeSalva = sessionStorage.getItem('pacienteIdade');
+            const generoSalvo = sessionStorage.getItem('pacienteGenero');
+            if (nomeSalvo) document.getElementById('input-nome').value = nomeSalvo;
+            if (idadeSalva) document.getElementById('input-idade').value = idadeSalva;
+            if (generoSalvo) document.getElementById('input-genero').value = generoSalvo;
+        }
+
+        function voltarMenu() {
+            document.getElementById('modal-cadastro').style.display = 'none';
+            document.getElementById('menu-principal').style.display = 'flex';
+        }
+
+        function continuarParaSintomas() {
+            const nome = document.getElementById('input-nome').value.trim();
+            const idadeRaw = document.getElementById('input-idade').value;
+            const genero = document.getElementById('input-genero').value;
+
+            if (!nome) return alert("Por favor, digite seu nome completo.");
+            if (idadeRaw === '' || idadeRaw === null) return alert("Por favor, informe a idade.");
+            const idade = Number(idadeRaw);
+            if (!Number.isInteger(idade) || idade < 0 || idade > 120) return alert("Por favor, informe uma idade válida (0 a 120).");
+            if (!genero) return alert("Por favor, selecione o gênero.");
+
+            sessionStorage.setItem('pacienteNome', nome);
+            sessionStorage.setItem('pacienteIdade', String(idade));
+            sessionStorage.setItem('pacienteGenero', genero);
+            window.location.href = "sintomas.html";
+        }
+        </script>
+</body>
+</html>

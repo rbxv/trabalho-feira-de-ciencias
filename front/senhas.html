@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Atendimento - VitaTriagem</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg: #f4f8fc;
+            --surface: #ffffff;
+            --line: #dbe7f3;
+            --text: #17324d;
+            --muted: #5f7488;
+            --primary: #1f6fb2;
+            --primary-dark: #155a93;
+            --soft: #edf5fb;
+            --danger: #d9534f;
+            --warn: #f0ad4e;
+            --ok: #5cb85c;
+            --shadow: 0 10px 30px rgba(18, 52, 84, 0.08);
+            --radius: 18px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #eef5fb 0%, var(--bg) 100%);
+            color: var(--text);
+            display: block !important;
+            min-height: 100vh;
+            padding: 0 !important;
+        }
+        .page-shell { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
+        .page-header {
+            background: linear-gradient(135deg, #1f6fb2 0%, #2a8ad0 100%);
+            color: #fff;
+            border-radius: 24px;
+            padding: 28px 28px 24px;
+            box-shadow: 0 16px 40px rgba(31, 111, 178, 0.22);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        .brand { display: flex; gap: 16px; align-items: flex-start; }
+        .brand-mark {
+            width: 52px; height: 52px; border-radius: 16px;
+            background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
+            display: grid; place-items: center; font-size: 28px; font-weight: 700; flex-shrink: 0;
+        }
+        .eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.88; font-weight: 700; }
+        .page-header h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+        .subtitle { margin: 10px 0 0; max-width: 720px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.92); }
+        .top-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .top-link {
+            color: #fff; text-decoration: none; padding: 12px 16px; border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08);
+            font-weight: 600; font-size: 14px; transition: background 0.2s ease, transform 0.2s ease; white-space: nowrap;
+        }
+        .top-link:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
+        .top-link-primary { background: #ffffff; color: var(--primary-dark); border-color: #ffffff; }
+        .top-link-primary:hover { background: #eff6fc; }
+
+        .card {
+            width: 100% !important; max-width: none !important; margin: 0 !important;
+            padding: 24px !important; border-radius: var(--radius) !important;
+            box-shadow: var(--shadow) !important; border: 1px solid var(--line); background: var(--surface);
+        }
+        .section-heading { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e6eef6; display:flex; justify-content:space-between; gap:16px; align-items:flex-end; flex-wrap:wrap; }
+        .section-heading h2 { margin: 0; font-size: 24px; color: #163a5a; }
+        .section-heading p { margin: 8px 0 0; color: var(--muted); line-height: 1.5; font-size: 14px; }
+        .btn-chamar-proximo {
+            background: var(--primary); color: #fff; border: none; padding: 12px 18px; border-radius: 10px;
+            font-weight: 700; cursor: pointer; font-size: 14px;
+        }
+        .btn-chamar-proximo:hover { background: var(--primary-dark); }
+        .btn-chamar-proximo:disabled { opacity: .6; cursor: not-allowed; }
+
+        .last-called {
+            background: #eef7f1; border: 1px solid #cfe8d8; color: #1f6b45;
+            padding: 14px 16px; border-radius: 12px; margin-bottom: 18px; font-weight: 700;
+        }
+        .last-called small { display:block; font-weight:600; color:#3f6a56; margin-top:4px; }
+
+        .painel-container { display: flex; gap: 24px; align-items: stretch; justify-content: space-between; }
+        .coluna {
+            flex: 1; min-width: 300px; background: #fff; border: 1px solid #e3edf6;
+            padding: 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(18, 52, 84, 0.04);
+        }
+        .coluna h2 { margin: 0 0 14px; font-size: 20px; color: #163a5a; padding-bottom: 10px; border-bottom: 1px solid #eef3f8; }
+        .lista-pacientes { list-style: none; padding: 0; margin: 0; }
+        .paciente-item {
+            padding: 15px; margin: 10px 0; border-radius: 10px; display: flex;
+            justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; color: #17324d;
+        }
+        .paciente-info { display: flex; flex-direction: column; gap: 4px; }
+        .paciente-info small { font-weight: 600; color: #4f657a; }
+        .vermelho { border-left: 10px solid var(--danger); background: #fff5f5; }
+        .laranja  { border-left: 10px solid #f39c12; background: #fffaf0; }
+        .amarelo  { border-left: 10px solid var(--warn);   background: #fffdf2; }
+        .verde    { border-left: 10px solid var(--ok);     background: #f6fff6; }
+        .azul     { border-left: 10px solid #4a90d9; background: #f4f8ff; }
+        .badge-senha {
+            display:inline-block; background:#17324d; color:#fff; padding:4px 10px; border-radius:999px;
+            font-size:13px; font-weight:800; margin-right:8px; letter-spacing:.03em;
+        }
+        .muted-empty { color: #6b7f91; padding: 12px 4px; font-size: 14px; list-style:none; }
+
+        .custom-notification {
+            position: fixed; top: 20px; right: 20px; background-color: #28a745; color: white;
+            padding: 15px 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none; z-index: 1000; font-weight: 700; animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        @media (max-width: 980px) { .page-header { flex-direction: column; } .painel-container { flex-direction: column; } }
+        @media (max-width: 640px) {
+            .page-shell { padding: 16px 14px 28px; } .page-header { padding: 22px 18px; border-radius: 20px; }
+            .card { padding: 18px !important; } .paciente-item { flex-direction: column; align-items: flex-start; }
+            .btn-chamar-proximo { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="notificacao" class="custom-notification">Paciente chamado com sucesso!</div>
+
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="brand">
+                <div class="brand-mark">+</div>
+                <div>
+                    <p class="eyebrow">VitaTriagem • Secretaria de Saúde</p>
+                    <h1>Painel de chamadas</h1>
+                    <p class="subtitle">Acompanhe a fila de espera e os pacientes chamados, com atualização automática.</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <a class="top-link" href="index.html">Início</a>
+                <a class="top-link top-link-primary" href="plantao.html">Plantão médico</a>
+            </div>
+        </header>
+
+        <main class="card">
+            <div class="section-heading">
+                <div>
+                    <h2>Fila de atendimento</h2>
+                    <p>Acompanhe quem está aguardando e chame o próximo paciente da fila.</p>
+                </div>
+                <button id="btnChamarProximo" class="btn-chamar-proximo" onclick="chamarProximo()">Chamar próximo</button>
+            </div>
+
+            <div id="lastCalledBox" class="last-called" style="display:none;"></div>
+
+            <div class="painel-container">
+                <div class="coluna">
+                    <h2>Aguardando (<span id="countAguardando">0</span>)</h2>
+                    <ul id="fila-espera" class="lista-pacientes"></ul>
+                </div>
+
+                <div class="coluna">
+                    <h2>Chamados / Em atendimento (<span id="countChamados">0</span>)</h2>
+                    <ul id="em-atendimento" class="lista-pacientes"></ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin;
+
+        function exibirAviso(mensagem, tipo = 'ok') {
+            const el = document.getElementById('notificacao');
+            el.innerText = mensagem;
+            el.style.backgroundColor = tipo === 'erro' ? '#d9534f' : '#28a745';
+            el.style.display = 'block';
+            setTimeout(() => { el.style.display = 'none'; }, 3000);
+        }
+
+        function prioridadeLabel(p) {
+            const map = { vermelho: 'Vermelho (emergência)', laranja: 'Laranja (muito urgente)', amarelo: 'Amarelo (urgente)', verde: 'Verde (pouco urgente)', azul: 'Azul (não urgente)' };
+            return map[p] || (p || 'Não informada');
+        }
+
+        function criarItem(p, status) {
+            const item = document.createElement('li');
+            const cor = (p.cor || p.prioridade || 'verde').toLowerCase();
+            item.className = `paciente-item ${cor}`;
+
+            const nome = p.nome || 'Paciente';
+            const senha = p.senha ? `<span class="badge-senha">${p.senha}</span>` : '';
+            const detalhes = `${prioridadeLabel(p.cor || p.prioridade)}${p.especialidade ? ' • ' + p.especialidade : ''}`;
+
+            item.innerHTML = `
+                <div class="paciente-info">
+                    <span>${senha}${nome}</span>
+                    <small>${detalhes}</small>
+                </div>
+                <span style="color:${status === 'chamado' ? '#1f6b45' : '#6b7f91'}; font-size:0.9em; font-weight:700;">
+                    ${status === 'chamado' ? 'Em atendimento' : 'Aguardando'}
+                </span>
+            `;
+            return item;
+        }
+
+        async function carregarPainel() {
+            try {
+                const response = await fetch(`${API_URL}/api/fila`);
+                if (!response.ok) throw new Error('Falha ao carregar painel');
+                const data = await response.json();
+
+                const waiting = Array.isArray(data.waiting) ? data.waiting : [];
+                const called = Array.isArray(data.called) ? data.called : [];
+                const lastCalled = data.lastCalled || null;
+
+                const listaEspera = document.getElementById('fila-espera');
+                const listaAtendimento = document.getElementById('em-atendimento');
+                listaEspera.innerHTML = '';
+                listaAtendimento.innerHTML = '';
+
+                waiting.forEach(p => listaEspera.appendChild(criarItem(p, 'aguardando')));
+                // mostra os mais recentes primeiro
+                [...called].reverse().forEach(p => listaAtendimento.appendChild(criarItem(p, 'chamado')));
+
+                document.getElementById('countAguardando').textContent = String(waiting.length);
+                document.getElementById('countChamados').textContent = String(called.length);
+
+                if (listaEspera.children.length === 0) {
+                    listaEspera.innerHTML = '<li class="muted-empty">Ninguém aguardando no momento.</li>';
+                }
+                if (listaAtendimento.children.length === 0) {
+                    listaAtendimento.innerHTML = '<li class="muted-empty">Nenhum atendimento em andamento.</li>';
+                }
+
+                const lastBox = document.getElementById('lastCalledBox');
+                if (lastCalled) {
+                    lastBox.style.display = 'block';
+                    const senha = lastCalled.senha ? `Senha ${lastCalled.senha} — ` : '';
+                    lastBox.innerHTML = `Último chamado: ${senha}${lastCalled.nome || 'Paciente'}<small>${prioridadeLabel(lastCalled.cor || lastCalled.prioridade)}</small>`;
+                } else {
+                    lastBox.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Erro ao carregar painel:', error);
+            }
+        }
+
+        async function chamarProximo() {
+            const btn = document.getElementById('btnChamarProximo');
+            btn.disabled = true;
+            try {
+                const response = await fetch(`${API_URL}/api/chamar-proximo`, { method: 'POST' });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    exibirAviso(data.erro || 'Nenhum paciente na fila.', 'erro');
+                    return;
+                }
+                const p = data.paciente || data.called || {};
+                const senha = p.senha ? ` (${p.senha})` : '';
+                exibirAviso(`Chamando: ${p.nome || 'Paciente'}${senha}`);
+                await carregarPainel();
+            } catch (error) {
+                console.error('Erro ao chamar próximo:', error);
+                exibirAviso('Erro ao conectar com o servidor.', 'erro');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        carregarPainel();
+        setInterval(carregarPainel, 3000);
+    </script>
+</body>
+</html>

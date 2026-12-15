@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plantão Médico - VitaTriagem</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: block !important;
+      min-height: 100vh;
+      padding: 0 !important;
+      background: #f3f6fb;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+    }
+
+    .page-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 24px rgba(26, 115, 232, 0.20);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .page-header p.subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.5;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-actions-left,
+    .header-actions-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #1a73e8;
+      color: #fff;
+      border-color: #1a73e8;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.18);
+    }
+    .btn-primary:hover { background: #155fc0; border-color: #155fc0; }
+
+    .btn-secondary {
+      background: #fff;
+      color: #1a56a0;
+      border-color: #cfe0f7;
+    }
+    .btn-secondary:hover { background: #f0f6ff; border-color: #9fc0ee; }
+
+    .btn-small {
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .content-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      padding: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      color: #153a6b;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: #f8fafc;
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat .label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .stat .value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #153a6b;
+      line-height: 1.1;
+    }
+
+    .stat .value.plantao { color: #15803d; }
+    .stat .value.pausa { color: #b45309; }
+    .stat .value.total { color: #1a56a0; }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      border: 1px solid #d7e3f3;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1e293b;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .search:focus {
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.10);
+    }
+
+    .filter {
+      padding: 12px 14px;
+      border: 1px solid #d7e3f3;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1e293b;
+      background: #fff;
+      min-width: 190px;
+      outline: none;
+      cursor: pointer;
+    }
+    .filter:focus {
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.10);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .medico-card {
+      background: #fbfdff;
+      border: 1px solid #e6edf5;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4a9af5 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .medico-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .medico-info h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: #153a6b;
+      line-height: 1.3;
+      word-wrap: break-word;
+    }
+
+    .medico-info .esp {
+      margin: 0 0 10px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .meta span {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge.plantao {
+      background: #ecfdf3;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .badge.pausa {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .badge.ausente {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 28px 20px;
+      text-align: center;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px dashed #d7e3f3;
+      border-radius: 12px;
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e9eef5;
+      font-size: 13px;
+      color: #64748b;
+      text-align: right;
+    }
+
+    @media (max-width: 800px) {
+      .stats { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 28px; }
+      .section-head { flex-direction: column; align-items: stretch; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .filter { width: 100%; }
+      .header-actions { flex-direction: column; align-items: stretch; }
+      .header-actions-left, .header-actions-right { width: 100%; }
+      .header-actions .btn { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .page-shell { padding: 16px 14px 28px; }
+      .page-header { padding: 24px 18px; }
+      .content-card { padding: 18px; }
+      .medico-card { flex-direction: column; }
+      .avatar { width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">+</div>
+      </div>
+      <p class="eyebrow">VitaTriagem • Secretaria de Saúde</p>
+      <h1>Plantão Médico</h1>
+      <p class="subtitle">Acompanhe em tempo real a equipe disponível para atendimento.</p>
+    </header>
+
+    <div class="header-actions">
+      <div class="header-actions-left">
+        <a href="index.html" class="btn btn-secondary">Início</a>
+      </div>
+      <div class="header-actions-right">
+        <a href="medicos.html" class="btn btn-primary">Gerenciar médicos</a>
+      </div>
+    </div>
+
+    <main class="content-card plantao-container">
+      <div class="section-head">
+        <div>
+          <h2>Equipe em plantão</h2>
+          <p>Consulte os profissionais cadastrados, o status de atendimento e as informações de contato.</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-secondary btn-small" onclick="carregarPlantao()">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="label">Em plantão</div><div class="value plantao" id="stat-plantao">0</div></div>
+        <div class="stat"><div class="label">Em pausa</div><div class="value pausa" id="stat-pausa">0</div></div>
+        <div class="stat"><div class="label">Total cadastrado</div><div class="value total" id="stat-total">0</div></div>
+      </div>
+
+      <div class="toolbar">
+        <input id="busca" class="search" type="text" placeholder="Buscar por nome, especialidade ou CRM..." oninput="render()">
+        <select id="filtroStatus" class="filter" onchange="render()">
+          <option value="todos">Todos os status</option>
+          <option value="plantao" selected>Somente em plantão</option>
+          <option value="pausa">Em pausa</option>
+          <option value="ausente">Ausente</option>
+        </select>
+      </div>
+
+      <div id="lista" class="grid">
+        <div class="empty">Carregando equipe...</div>
+      </div>
+
+      <div class="footer-note" id="ultimaAtualizacao">Atualizando...</div>
+    </main>
+  </div>
+
+  <script>
+    const API = (window.location.protocol === 'file:' || window.location.origin === 'null')
+      ? 'http://localhost:8080'
+      : window.location.origin;
+    let medicos = [];
+
+    function initials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'DR';
+      return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function statusKey(status) {
+      const s = String(status || '').trim().toLowerCase();
+      if (['plantao', 'em plantao', 'em_plantao', 'em plantão', 'ativo', 'disponivel', 'disponível'].includes(s)) return 'plantao';
+      if (['pausa', 'em pausa', 'em_pausa', 'intervalo'].includes(s)) return 'pausa';
+      return 'ausente';
+    }
+
+    function statusLabel(status) {
+      const k = statusKey(status);
+      if (k === 'plantao') return 'Em plantão';
+      if (k === 'pausa') return 'Em pausa';
+      return 'Ausente';
+    }
+
+    function statusClass(status) {
+      return statusKey(status);
+    }
+
+    function render() {
+      const q = (document.getElementById('busca').value || '').toLowerCase().trim();
+      const filtro = document.getElementById('filtroStatus').value;
+      const lista = document.getElementById('lista');
+
+      const filtrados = medicos.filter(m => {
+        const st = statusKey(m.status);
+        const matchTexto = !q || [m.nome, m.especialidade, m.crm, m.sala, m.turno].some(v => String(v || '').toLowerCase().includes(q));
+        const matchStatus = filtro === 'todos' || st === filtro;
+        return matchTexto && matchStatus;
+      });
+
+      document.getElementById('stat-plantao').textContent = medicos.filter(m => statusKey(m.status) === 'plantao').length;
+      document.getElementById('stat-pausa').textContent = medicos.filter(m => statusKey(m.status) === 'pausa').length;
+      document.getElementById('stat-total').textContent = medicos.length;
+
+      if (filtrados.length === 0) {
+        lista.innerHTML = '<div class="empty"><h3 style="margin:0 0 8px;color:#153a6b;">Nenhum profissional encontrado</h3><p style="margin:0;">Tente ajustar a busca ou o filtro de status.</p></div>';
+        return;
+      }
+
+      lista.innerHTML = filtrados.map(m => {
+        const cls = statusClass(m.status);
+        const contato = [m.telefone, m.email].filter(Boolean).join(' • ');
+        return `
+          <article class="medico-card">
+            <div class="avatar">${escapeHtml(initials(m.nome))}</div>
+            <div class="medico-info">
+              <h3>${escapeHtml(m.nome || 'Sem nome')}</h3>
+              <p class="esp">${escapeHtml(m.especialidade || 'Especialidade não informada')}</p>
+              <div class="meta">
+                ${m.crm ? `<span><strong>CRM:</strong> ${escapeHtml(m.crm)}</span>` : ''}
+                ${m.sala ? `<span><strong>Sala:</strong> ${escapeHtml(m.sala)}</span>` : ''}
+                ${m.turno ? `<span><strong>Turno:</strong> ${escapeHtml(m.turno)}</span>` : ''}
+                ${contato ? `<span><strong>Contato:</strong> ${escapeHtml(contato)}</span>` : ''}
+              </div>
+              <span class="badge ${cls}">${escapeHtml(statusLabel(m.status))}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function carregar() {
+      try {
+        const res = await fetch(API + '/api/medicos', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Falha ao carregar');
+        medicos = await res.json();
+        render();
+        document.getElementById('ultimaAtualizacao').textContent = 'Última atualização: ' + new Date().toLocaleString('pt-BR');
+      } catch (err) {
+        console.error(err);
+        document.getElementById('lista').innerHTML = '<div class="empty"><h3 style="margin:0 0 8px;color:#153a6b;">Não foi possível carregar o plantão</h3><p style="margin:0;">Verifique se o servidor está rodando em <strong>http://localhost:8080</strong> e atualize a página (Ctrl+F5).</p></div>';
+        document.getElementById('ultimaAtualizacao').textContent = 'Erro ao atualizar.';
+      }
+    }
+
+    const carregarPlantao = carregar;
+
+    carregar();
+    setInterval(carregar, 10000);
+  </script>
+</body>
+</html>

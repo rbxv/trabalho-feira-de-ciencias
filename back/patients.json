@@ -1,0 +1,250 @@
+[
+  {
+    "nome": "22",
+    "genero": "Masculino",
+    "prioridade": "verde",
+    "timestamp": "2026-09-18T01:08:31.077Z",
+    "registeredAt": "2026-09-18T01:08:31.077Z"
+  },
+  {
+    "senha": "N008",
+    "nome": "a",
+    "genero": "Masculino",
+    "prioridade": "amarelo",
+    "motivo": "",
+    "triageTimestamp": "2026-12-14T16:33:31.927Z",
+    "finalizedAt": "2026-12-14T16:33:31.930Z",
+    "idade": null,
+    "isIdoso": false,
+    "temComorbidades": true,
+    "sintomas": [
+      "espirros",
+      "dorMuscular",
+      "dorArticulacoes",
+      "outro"
+    ],
+    "alertas": {
+      "dificuldadeRespirar": "sim",
+      "sangramentoIntenso": "nao",
+      "pioraRapida": "sim"
+    },
+    "nivelDor": 0,
+    "timestamp": "2026-12-14T16:33:31.927Z"
+  },
+  {
+    "senha": "N009",
+    "nome": "a",
+    "genero": "Masculino",
+    "prioridade": "amarelo",
+    "motivo": "",
+    "triageTimestamp": "2026-12-14T16:33:31.941Z",
+    "finalizedAt": "2026-12-14T16:33:31.942Z",
+    "idade": null,
+    "isIdoso": false,
+    "temComorbidades": true,
+    "sintomas": [
+      "espirros",
+      "dorMuscular",
+      "dorArticulacoes",
+      "outro"
+    ],
+    "alertas": {
+      "dificuldadeRespirar": "sim",
+      "sangramentoIntenso": "nao",
+      "pioraRapida": "sim"
+    },
+    "nivelDor": 0,
+    "timestamp": "2026-12-14T16:33:31.941Z"
+  },
+  {
+    "senha": "N010",
+    "nome": "afa",
+    "genero": "Outro",
+    "prioridade": "amarelo",
+    "motivo": "",
+    "triageTimestamp": "2026-12-14T20:42:16.206Z",
+    "finalizedAt": "2026-12-14T20:42:16.209Z",
+    "idade": null,
+    "isIdoso": true,
+    "temComorbidades": false,
+    "sintomas": [
+      "febre",
+      "dorAbdominal",
+      "cansaco",
+      "espirros"
+    ],
+    "alertas": {
+      "dificuldadeRespirar": "nao",
+      "pioraRapida": "sim",
+      "sangramentoIntenso": "nao"
+    },
+    "nivelDor": 0,
+    "timestamp": "2026-12-14T20:42:16.206Z"
+  },
+  {
+    "senha": "N011",
+    "nome": "afa",
+    "genero": "Outro",
+    "prioridade": "amarelo",
+    "motivo": "",
+    "triageTimestamp": "2026-12-14T20:42:16.211Z",
+    "finalizedAt": "2026-12-14T20:42:16.213Z",
+    "idade": null,
+    "isIdoso": true,
+    "temComorbidades": false,
+    "sintomas": [
+      "febre",
+      "dorAbdominal",
+      "cansaco",
+      "espirros"
+    ],
+    "alertas": {
+      "dificuldadeRespirar": "nao",
+      "pioraRapida": "sim",
+      "sangramentoIntenso": "nao"
+    },
+    "nivelDor": 0,
+    "timestamp": "2026-12-14T20:42:16.211Z"
+  },
+  {
+    "senha": "N012",
+    "nome": "afa",
+    "genero": "Outro",
+    "prioridade": "amarelo",
+    "motivo": "",
+    "triageTimestamp": "2026-12-14T20:42:16.215Z",
+    "finalizedAt": "2026-12-14T20:42:16.218Z",
+    "idade": null,
+    "isIdoso": true,
+    "temComorbidades": false,
+    "sintomas": [
+      "febre",
+      "dorAbdominal",
+      "cansaco",
+      "espirros"
+    ],
+    "alertas": {
+      "dificuldadeRespirar": "nao",
+      "pioraRapida": "sim",
+      "sangramentoIntenso": "nao"
+    },
+    "nivelDor": 0,
+    "timestamp": "2026-12-14T20:42:16.215Z"
+  },
+  {
+    "senha": "N013",
+    "nome": "jonas",
+    "genero": "Masculino",
+    "prioridade": "verde",
+    "motivo": "",
+    "triageTimestamp": "2026-12-14T21:00:21.008Z",
+    "finalizedAt": "2026-12-14T21:00:21.008Z",
+    "idade": null,
+    "isIdoso": false,
+    "temComorbidades": true,
+    "sintomas": [
+      "tosse",
+      "dorAbdominal"
+    ],
+    "alertas": {
+      "dificuldadeRespirar": "nao",
+      "pioraRapida": "nao",
+      "sangramentoIntenso": "sim"
+    },
+    "nivelDor": 7,
+    "timestamp": "2026-12-14T21:00:21.008Z"
+  },
+  {
+    "senha": "A021",
+    "nome": "Teste",
+    "genero": "Masculino",
+    "prioridade": "verde",
+    "motivo": "Febre",
+    "triageTimestamp": "2026-12-14T23:57:20.360Z",
+    "finalizedAt": "2026-12-14T23:57:20.361Z",
+    "id": "mxnxmstkhfonc",
+    "idade": 30,
+    "sintomas": [
+      "Febre"
+    ],
+    "alertas": {},
+    "nivelDor": 2,
+    "timestamp": "2026-12-14T23:57:20.360Z"
+  },
+  {
+    "senha": "A022",
+    "nome": "jonas",
+    "genero": "Masculino",
+    "prioridade": "vermelho",
+    "motivo": "Dor de cabe?a, Tontura / desmaio, Coriza / congest?o nasal, Dor de garganta",
+    "triageTimestamp": "2026-12-14T23:57:52.158Z",
+    "finalizedAt": "2026-12-14T23:57:52.159Z",
+    "id": "mxnxnhcuzkfd4",
+    "idade": 44,
+    "sintomas": [
+      "Dor de cabe?a",
+      "Tontura / desmaio",
+      "Coriza / congest?o nasal",
+      "Dor de garganta"
+    ],
+    "alertas": {},
+    "nivelDor": 0,
+    "timestamp": "2026-12-14T23:57:52.158Z"
+  },
+  {
+    "senha": "A023",
+    "nome": "jonas",
+    "genero": "Masculino",
+    "prioridade": "verde",
+    "motivo": "Febre, Nausea, Fraqueza intensa, Sangramento",
+    "triageTimestamp": "2026-12-15T00:46:59.640Z",
+    "finalizedAt": "2026-12-15T00:46:59.640Z",
+    "id": "mxnzennc43yj6",
+    "idade": 44,
+    "sintomas": [
+      "Febre",
+      "Nausea",
+      "Fraqueza intensa",
+      "Sangramento"
+    ],
+    "alertas": {},
+    "nivelDor": 5,
+    "timestamp": "2026-12-15T00:46:59.640Z"
+  },
+  {
+    "senha": "A024",
+    "nome": "jonas",
+    "genero": "Masculino",
+    "prioridade": "vermelho",
+    "motivo": "Tosse, Nausea, Tontura / desmaio",
+    "triageTimestamp": "2026-12-15T00:51:47.344Z",
+    "finalizedAt": "2026-12-15T00:51:47.344Z",
+    "id": "mxnzktn42ccsy",
+    "idade": 22,
+    "sintomas": [
+      "Tosse",
+      "Nausea",
+      "Tontura / desmaio"
+    ],
+    "alertas": {},
+    "nivelDor": 6,
+    "timestamp": "2026-12-15T00:51:47.344Z"
+  },
+  {
+    "senha": "A025",
+    "nome": "Teste Smoke",
+    "genero": "Masculino",
+    "prioridade": "verde",
+    "motivo": "febre",
+    "triageTimestamp": "2026-12-15T00:54:28.788Z",
+    "finalizedAt": "2026-12-15T00:54:28.788Z",
+    "id": "mxnzoa7os6pxt",
+    "idade": 30,
+    "sintomas": [
+      "febre"
+    ],
+    "alertas": {},
+    "nivelDor": 2,
+    "timestamp": "2026-12-15T00:54:28.788Z"
+  }
+]

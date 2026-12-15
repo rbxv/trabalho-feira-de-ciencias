@@ -1,0 +1,593 @@
+{
+  "waiting": [
+    {
+      "id": "mxnzoa7os6pxt",
+      "senha": "A025",
+      "nome": "Teste Smoke",
+      "genero": "Masculino",
+      "idade": 30,
+      "isIdoso": false,
+      "temComorbidades": false,
+      "sintomas": [
+        "febre"
+      ],
+      "alertas": {},
+      "nivelDor": 2,
+      "prioridade": "verde",
+      "cor": "verde",
+      "nivelPrioridade": 4,
+      "condicoesPossiveis": [],
+      "situacao": "Aguardando",
+      "timestamp": "2026-12-15T00:54:28.788Z",
+      "motivo": "febre"
+    }
+  ],
+  "called": [
+    {
+      "senha": "N008",
+      "nome": "a",
+      "genero": "Masculino",
+      "idade": null,
+      "isIdoso": false,
+      "temComorbidades": true,
+      "sintomas": [
+        "espirros",
+        "dorMuscular",
+        "dorArticulacoes",
+        "outro"
+      ],
+      "alertas": {
+        "dificuldadeRespirar": "sim",
+        "sangramentoIntenso": "nao",
+        "pioraRapida": "sim"
+      },
+      "nivelDor": 0,
+      "prioridade": "amarelo",
+      "condicoesPossiveis": [
+        {
+          "id": "dorArticular",
+          "nome": "Dor articular",
+          "busca": "joint pain",
+          "sintomas": [
+            "dorArticulacoes",
+            "inchaco",
+            "dorMuscular"
+          ],
+          "correspondencias": [
+            "dorArticulacoes",
+            "dorMuscular"
+          ],
+          "pontuacao": 2
+        },
+        {
+          "id": "resfriado",
+          "nome": "Resfriado comum",
+          "busca": "common cold",
+          "sintomas": [
+            "coriza",
+            "narizEntupido",
+            "espirros",
+            "dorGarganta",
+            "tosse",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "espirros"
+          ],
+          "pontuacao": 1
+        },
+        {
+          "id": "gripe",
+          "nome": "Gripe",
+          "busca": "influenza flu",
+          "sintomas": [
+            "febre",
+            "tosse",
+            "dorCabeca",
+            "dorMuscular",
+            "calafrios",
+            "cansaco",
+            "dorGarganta"
+          ],
+          "correspondencias": [
+            "dorMuscular"
+          ],
+          "pontuacao": 1
+        }
+      ],
+      "timestamp": "2026-12-14T16:33:31.927Z",
+      "situacao": "Chamado"
+    },
+    {
+      "senha": "N009",
+      "nome": "a",
+      "genero": "Masculino",
+      "idade": null,
+      "isIdoso": false,
+      "temComorbidades": true,
+      "sintomas": [
+        "espirros",
+        "dorMuscular",
+        "dorArticulacoes",
+        "outro"
+      ],
+      "alertas": {
+        "dificuldadeRespirar": "sim",
+        "sangramentoIntenso": "nao",
+        "pioraRapida": "sim"
+      },
+      "nivelDor": 0,
+      "prioridade": "amarelo",
+      "condicoesPossiveis": [
+        {
+          "id": "dorArticular",
+          "nome": "Dor articular",
+          "busca": "joint pain",
+          "sintomas": [
+            "dorArticulacoes",
+            "inchaco",
+            "dorMuscular"
+          ],
+          "correspondencias": [
+            "dorArticulacoes",
+            "dorMuscular"
+          ],
+          "pontuacao": 2
+        },
+        {
+          "id": "resfriado",
+          "nome": "Resfriado comum",
+          "busca": "common cold",
+          "sintomas": [
+            "coriza",
+            "narizEntupido",
+            "espirros",
+            "dorGarganta",
+            "tosse",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "espirros"
+          ],
+          "pontuacao": 1
+        },
+        {
+          "id": "gripe",
+          "nome": "Gripe",
+          "busca": "influenza flu",
+          "sintomas": [
+            "febre",
+            "tosse",
+            "dorCabeca",
+            "dorMuscular",
+            "calafrios",
+            "cansaco",
+            "dorGarganta"
+          ],
+          "correspondencias": [
+            "dorMuscular"
+          ],
+          "pontuacao": 1
+        }
+      ],
+      "timestamp": "2026-12-14T16:33:31.941Z",
+      "situacao": "Chamado"
+    },
+    {
+      "senha": "N007",
+      "nome": "22",
+      "genero": "Masculino",
+      "prioridade": "verde",
+      "motivo": "dor",
+      "timestamp": "2026-09-18T01:08:31.077Z",
+      "situacao": "Chamado"
+    },
+    {
+      "senha": "N010",
+      "nome": "afa",
+      "genero": "Outro",
+      "idade": null,
+      "isIdoso": true,
+      "temComorbidades": false,
+      "sintomas": [
+        "febre",
+        "dorAbdominal",
+        "cansaco",
+        "espirros"
+      ],
+      "alertas": {
+        "dificuldadeRespirar": "nao",
+        "pioraRapida": "sim",
+        "sangramentoIntenso": "nao"
+      },
+      "nivelDor": 0,
+      "prioridade": "amarelo",
+      "condicoesPossiveis": [
+        {
+          "id": "resfriado",
+          "nome": "Resfriado comum",
+          "busca": "common cold",
+          "sintomas": [
+            "coriza",
+            "narizEntupido",
+            "espirros",
+            "dorGarganta",
+            "tosse",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "espirros",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        },
+        {
+          "id": "gripe",
+          "nome": "Gripe",
+          "busca": "influenza flu",
+          "sintomas": [
+            "febre",
+            "tosse",
+            "dorCabeca",
+            "dorMuscular",
+            "calafrios",
+            "cansaco",
+            "dorGarganta"
+          ],
+          "correspondencias": [
+            "febre",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        },
+        {
+          "id": "infeccaoRespiratoria",
+          "nome": "Infecção respiratória",
+          "busca": "respiratory infections",
+          "sintomas": [
+            "tosse",
+            "febre",
+            "dorGarganta",
+            "coriza",
+            "faltaAr",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "febre",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        }
+      ],
+      "timestamp": "2026-12-14T20:42:16.206Z",
+      "situacao": "Chamado"
+    },
+    {
+      "senha": "N011",
+      "nome": "afa",
+      "genero": "Outro",
+      "idade": null,
+      "isIdoso": true,
+      "temComorbidades": false,
+      "sintomas": [
+        "febre",
+        "dorAbdominal",
+        "cansaco",
+        "espirros"
+      ],
+      "alertas": {
+        "dificuldadeRespirar": "nao",
+        "pioraRapida": "sim",
+        "sangramentoIntenso": "nao"
+      },
+      "nivelDor": 0,
+      "prioridade": "amarelo",
+      "condicoesPossiveis": [
+        {
+          "id": "resfriado",
+          "nome": "Resfriado comum",
+          "busca": "common cold",
+          "sintomas": [
+            "coriza",
+            "narizEntupido",
+            "espirros",
+            "dorGarganta",
+            "tosse",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "espirros",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        },
+        {
+          "id": "gripe",
+          "nome": "Gripe",
+          "busca": "influenza flu",
+          "sintomas": [
+            "febre",
+            "tosse",
+            "dorCabeca",
+            "dorMuscular",
+            "calafrios",
+            "cansaco",
+            "dorGarganta"
+          ],
+          "correspondencias": [
+            "febre",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        },
+        {
+          "id": "infeccaoRespiratoria",
+          "nome": "Infecção respiratória",
+          "busca": "respiratory infections",
+          "sintomas": [
+            "tosse",
+            "febre",
+            "dorGarganta",
+            "coriza",
+            "faltaAr",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "febre",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        }
+      ],
+      "timestamp": "2026-12-14T20:42:16.211Z",
+      "situacao": "Chamado"
+    },
+    {
+      "senha": "N012",
+      "nome": "afa",
+      "genero": "Outro",
+      "idade": null,
+      "isIdoso": true,
+      "temComorbidades": false,
+      "sintomas": [
+        "febre",
+        "dorAbdominal",
+        "cansaco",
+        "espirros"
+      ],
+      "alertas": {
+        "dificuldadeRespirar": "nao",
+        "pioraRapida": "sim",
+        "sangramentoIntenso": "nao"
+      },
+      "nivelDor": 0,
+      "prioridade": "amarelo",
+      "condicoesPossiveis": [
+        {
+          "id": "resfriado",
+          "nome": "Resfriado comum",
+          "busca": "common cold",
+          "sintomas": [
+            "coriza",
+            "narizEntupido",
+            "espirros",
+            "dorGarganta",
+            "tosse",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "espirros",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        },
+        {
+          "id": "gripe",
+          "nome": "Gripe",
+          "busca": "influenza flu",
+          "sintomas": [
+            "febre",
+            "tosse",
+            "dorCabeca",
+            "dorMuscular",
+            "calafrios",
+            "cansaco",
+            "dorGarganta"
+          ],
+          "correspondencias": [
+            "febre",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        },
+        {
+          "id": "infeccaoRespiratoria",
+          "nome": "Infecção respiratória",
+          "busca": "respiratory infections",
+          "sintomas": [
+            "tosse",
+            "febre",
+            "dorGarganta",
+            "coriza",
+            "faltaAr",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "febre",
+            "cansaco"
+          ],
+          "pontuacao": 2
+        }
+      ],
+      "timestamp": "2026-12-14T20:42:16.215Z",
+      "situacao": "Chamado"
+    },
+    {
+      "id": "mxnxnhcuzkfd4",
+      "senha": "A022",
+      "nome": "jonas",
+      "genero": "Masculino",
+      "idade": 44,
+      "isIdoso": false,
+      "temComorbidades": false,
+      "sintomas": [
+        "Dor de cabe?a",
+        "Tontura / desmaio",
+        "Coriza / congest?o nasal",
+        "Dor de garganta"
+      ],
+      "alertas": {},
+      "nivelDor": 0,
+      "prioridade": "vermelho",
+      "cor": "vermelho",
+      "nivelPrioridade": 1,
+      "condicoesPossiveis": [],
+      "situacao": "Chamado",
+      "timestamp": "2026-12-14T23:57:52.158Z",
+      "motivo": "Dor de cabe?a, Tontura / desmaio, Coriza / congest?o nasal, Dor de garganta"
+    },
+    {
+      "id": "mxnzktn42ccsy",
+      "senha": "A024",
+      "nome": "jonas",
+      "genero": "Masculino",
+      "idade": 22,
+      "isIdoso": false,
+      "temComorbidades": false,
+      "sintomas": [
+        "Tosse",
+        "Nausea",
+        "Tontura / desmaio"
+      ],
+      "alertas": {},
+      "nivelDor": 6,
+      "prioridade": "vermelho",
+      "cor": "vermelho",
+      "nivelPrioridade": 1,
+      "condicoesPossiveis": [],
+      "situacao": "Chamado",
+      "timestamp": "2026-12-15T00:51:47.344Z",
+      "motivo": "Tosse, Nausea, Tontura / desmaio"
+    },
+    {
+      "senha": "N013",
+      "nome": "jonas",
+      "genero": "Masculino",
+      "idade": null,
+      "isIdoso": false,
+      "temComorbidades": true,
+      "sintomas": [
+        "tosse",
+        "dorAbdominal"
+      ],
+      "alertas": {
+        "dificuldadeRespirar": "nao",
+        "pioraRapida": "nao",
+        "sangramentoIntenso": "sim"
+      },
+      "nivelDor": 7,
+      "prioridade": "verde",
+      "condicoesPossiveis": [
+        {
+          "id": "resfriado",
+          "nome": "Resfriado comum",
+          "busca": "common cold",
+          "sintomas": [
+            "coriza",
+            "narizEntupido",
+            "espirros",
+            "dorGarganta",
+            "tosse",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "tosse"
+          ],
+          "pontuacao": 1
+        },
+        {
+          "id": "gripe",
+          "nome": "Gripe",
+          "busca": "influenza flu",
+          "sintomas": [
+            "febre",
+            "tosse",
+            "dorCabeca",
+            "dorMuscular",
+            "calafrios",
+            "cansaco",
+            "dorGarganta"
+          ],
+          "correspondencias": [
+            "tosse"
+          ],
+          "pontuacao": 1
+        },
+        {
+          "id": "infeccaoRespiratoria",
+          "nome": "Infecção respiratória",
+          "busca": "respiratory infections",
+          "sintomas": [
+            "tosse",
+            "febre",
+            "dorGarganta",
+            "coriza",
+            "faltaAr",
+            "cansaco"
+          ],
+          "correspondencias": [
+            "tosse"
+          ],
+          "pontuacao": 1
+        }
+      ],
+      "timestamp": "2026-12-14T21:00:21.008Z",
+      "situacao": "Chamado"
+    },
+    {
+      "id": "mxnxmstkhfonc",
+      "senha": "A021",
+      "nome": "Teste",
+      "genero": "Masculino",
+      "idade": 30,
+      "isIdoso": false,
+      "temComorbidades": false,
+      "sintomas": [
+        "Febre"
+      ],
+      "alertas": {},
+      "nivelDor": 2,
+      "prioridade": "verde",
+      "cor": "verde",
+      "nivelPrioridade": 4,
+      "condicoesPossiveis": [],
+      "situacao": "Chamado",
+      "timestamp": "2026-12-14T23:57:20.360Z",
+      "motivo": "Febre"
+    },
+    {
+      "id": "mxnzennc43yj6",
+      "senha": "A023",
+      "nome": "jonas",
+      "genero": "Masculino",
+      "idade": 44,
+      "isIdoso": false,
+      "temComorbidades": false,
+      "sintomas": [
+        "Febre",
+        "Nausea",
+        "Fraqueza intensa",
+        "Sangramento"
+      ],
+      "alertas": {},
+      "nivelDor": 5,
+      "prioridade": "verde",
+      "cor": "verde",
+      "nivelPrioridade": 4,
+      "condicoesPossiveis": [],
+      "situacao": "Chamado",
+      "timestamp": "2026-12-15T00:46:59.640Z",
+      "motivo": "Febre, Nausea, Fraqueza intensa, Sangramento"
+    }
+  ]
+}

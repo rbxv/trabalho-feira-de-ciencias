@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triagem de Sintomas - VitaTriagem</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg: #f4f8fc;
+            --ink: #12324f;
+            --muted: #5d7388;
+            --line: #d8e6f2;
+            --accent: #1f8f78;
+            --accent-2: #2f6fed;
+            --accent-soft: #e8f7f3;
+            --shadow: 0 16px 40px rgba(18, 50, 79, 0.10);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(47, 111, 237, 0.12), transparent 28%),
+                linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+            min-height: 100vh;
+            display: block;
+        }
+
+        .page-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: rgba(255,255,255,0.92);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .brand-mark {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent) 0%, #42b59a 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            box-shadow: 0 10px 24px rgba(31, 143, 120, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 2rem;
+            line-height: 1.1;
+        }
+
+        .eyebrow {
+            margin: 0 0 6px 0;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .top-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 18px;
+            border-radius: 12px;
+            border: 1px solid #cfe0ef;
+            background: #fff;
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .top-link:hover {
+            border-color: #9fc3dd;
+            transform: translateY(-1px);
+        }
+
+        .top-link-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(31, 143, 120, 0.18);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 36px;
+        }
+
+        .progresso {
+            font-size: 14px;
+            color: #6e8498;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .conteudo-dinamico { animation: surgir 0.4s ease-out; }
+        @keyframes surgir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .navegacao { margin-top: 30px; display: flex; justify-content: space-between; gap: 12px; }
+        .btn-voltar { background: #7f8ea0; width: auto; min-width: 130px; padding: 15px 25px; }
+        .btn-voltar:hover { background: #6a7b8f; }
+
+        .valor-dor { font-size: 48px; font-weight: 800; color: #2a6f97; margin: 20px 0; }
+        .escala-dor { width: 100%; height: 15px; border-radius: 10px; cursor: pointer; }
+        .resultado { background-color: #f8fcff; padding: 30px; border-radius: 15px; margin-top: 20px; border: 1px solid #d8e6f2; }
+        .badge-prioridade { padding: 10px 20px; border-radius: 50px; color: white; font-weight: 800; display: inline-block; margin: 15px 0; font-size: 1.1em; }
+
+        .btn-proximo { width: auto; min-width: 180px; }
+
+        @media (max-width: 768px) {
+            body { padding: 16px; }
+            .page-header { padding: 20px; flex-direction: column; align-items: stretch; }
+            .top-actions { justify-content: flex-start; }
+            .brand h1 { font-size: 1.7rem; }
+            .card { padding: 24px; }
+            .navegacao { flex-direction: column-reverse; }
+            .btn-voltar, .btn-proximo { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="brand">
+                <div class="brand-mark">+</div>
+                <div>
+                    <p class="eyebrow">VitaTriagem • Secretaria de Saúde</p>
+                    <h1>Triagem de sintomas</h1>
+                    <p class="subtitle">Responda as etapas para classificação de prioridade.</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <a class="top-link" href="index.html">Início</a>
+                <a class="top-link top-link-primary" href="senhas.html">Painel de senhas</a>
+            </div>
+        </header>
+
+        <main class="card">
+            <div id="indicador-etapa" class="progresso">Etapa 1 de 4</div>
+
+            <div class="conteudo-dinamico">
+                <h2 id="pergunta-titulo">Carregando...</h2>
+                <p id="pergunta-descricao" style="color: #666; margin-bottom: 25px;"></p>
+
+                <div id="area-interativa"></div>
+            </div>
+
+            <div class="navegacao">
+                <button type="button" id="btn-anterior" class="btn-voltar" onclick="voltarEtapa()" style="visibility: hidden;">Voltar</button>
+                <button type="button" id="btn-proximo" class="btn-proximo" onclick="proximaEtapa()">Próximo</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let etapaAtual = 1;
+        let dadosTriagem = {
+            id_paciente: new URLSearchParams(window.location.search).get('paciente_id'),
+            nivel_dor: 0,
+            falta_de_ar: false,
+            sangramento: false,
+            desmaio: false,
+            temperatura: 36.5
+        };
+
+        function renderizarEtapa() {
+            const container = document.getElementById('area-interativa');
+            const titulo = document.getElementById('pergunta-titulo');
+            const desc = document.getElementById('pergunta-descricao');
+            const indicador = document.getElementById('indicador-etapa');
+            const btnAnt = document.getElementById('btn-anterior');
+            const btnProx = document.getElementById('btn-proximo');
+
+            indicador.innerText = `Etapa ${etapaAtual} de 4`;
+            btnAnt.style.visibility = etapaAtual === 1 ? 'hidden' : 'visible';
+            btnProx.innerText = etapaAtual === 4 ? "Finalizar Triagem" : "Próximo";
+
+            container.innerHTML = "";
+
+            if (etapaAtual === 1) {
+                titulo.innerText = "Nível de Dor";
+                desc.innerText = "De 0 a 10, qual o nível da sua dor neste momento?";
+
+                const display = document.createElement('div');
+                display.className = "valor-dor";
+                display.id = "dor-valor";
+                display.innerText = dadosTriagem.nivel_dor;
+
+                const input = document.createElement('input');
+                input.type = "range";
+                input.min = "0";
+                input.max = "10";
+                input.value = dadosTriagem.nivel_dor;
+                input.className = "escala-dor";
+
+                input.oninput = function() {
+                    dadosTriagem.nivel_dor = parseInt(this.value);
+                    document.getElementById('dor-valor').innerText = this.value;
+                    display.style.color = this.value >= 8 ? '#dc3545' : (this.value >= 4 ? '#ffc107' : '#2a6f97');
+                };
+
+                container.appendChild(display);
+                container.appendChild(input);
+                container.innerHTML += `<div style="display:flex; justify-content:space-between; margin-top:10px; color:#888; font-size:14px;">
+                    <span>0 - Sem dor</span><span>10 - Insuportável</span>
+                </div>`;
+            }
+            else if (etapaAtual === 2) {
+                titulo.innerText = "Sinais de Alerta";
+                desc.innerText = "Você está sentindo falta de ar ou sangramento?";
+                container.innerHTML = `
+                    <div class="botoes-sim-nao">
+                        <button id="btn-sim-2" class="btn-opcao" onclick="setAlerta(true)">Sim</button>
+                        <button id="btn-nao-2" class="btn-opcao" onclick="setAlerta(false)">Não</button>
+                    </div>`;
+                atualizarBotoesAlerta();
+            }
+            else if (etapaAtual === 3) {
+                titulo.innerText = "Estado Geral";
+                desc.innerText = "Você sentiu tontura forte ou chegou a desmaiar?";
+                container.innerHTML = `
+                    <div class="botoes-sim-nao">
+                        <button id="btn-sim-3" class="btn-opcao" onclick="setDesmaio(true)">Sim</button>
+                        <button id="btn-nao-3" class="btn-opcao" onclick="setDesmaio(false)">Não</button>
+                    </div>`;
+                atualizarBotoesDesmaio();
+            }
+            else if (etapaAtual === 4) {
+                titulo.innerText = "Temperatura";
+                desc.innerText = "Se souber sua temperatura atual, informe abaixo:";
+                container.innerHTML = `
+                    <div class="input-group" style="max-width: 200px; margin: 0 auto;">
+                        <label>Graus (°C)</label>
+                        <input type="number" id="temp-input" step="0.1" value="${dadosTriagem.temperatura}"
+                               onchange="dadosTriagem.temperatura = parseFloat(this.value)">
+                    </div>`;
+            }
+        }
+
+        function setAlerta(valor) { dadosTriagem.falta_de_ar = valor; dadosTriagem.sangramento = valor; atualizarBotoesAlerta(); }
+        function setDesmaio(valor) { dadosTriagem.desmaio = valor; atualizarBotoesDesmaio(); }
+
+        function atualizarBotoesAlerta() {
+            const s = document.getElementById('btn-sim-2');
+            const n = document.getElementById('btn-nao-2');
+            if(!s) return;
+            s.className = dadosTriagem.falta_de_ar ? 'btn-opcao btn-opcao-ativo' : 'btn-opcao';
+            n.className = !dadosTriagem.falta_de_ar ? 'btn-opcao btn-opcao-ativo' : 'btn-opcao';
+        }
+
+        function atualizarBotoesDesmaio() {
+            const s = document.getElementById('btn-sim-3');
+            const n = document.getElementById('btn-nao-3');
+            if(!s) return;
+            s.className = dadosTriagem.desmaio ? 'btn-opcao btn-opcao-ativo' : 'btn-opcao';
+            n.className = !dadosTriagem.desmaio ? 'btn-opcao btn-opcao-ativo' : 'btn-opcao';
+        }
+
+        function proximaEtapa() {
+            if (etapaAtual < 4) {
+                etapaAtual++;
+                renderizarEtapa();
+            } else {
+                enviarParaServidor();
+            }
+        }
+
+        function voltarEtapa() {
+            if (etapaAtual > 1) {
+                etapaAtual--;
+                renderizarEtapa();
+            }
+        }
+
+        async function enviarParaServidor() {
+            const btn = document.getElementById('btn-proximo');
+            btn.innerText = "Processando...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/triagem', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dadosTriagem)
+                });
+
+                const resultado = await response.json();
+                if (response.ok) {
+                    exibirSucesso(resultado);
+                } else {
+                    alert("Erro: " + resultado.erro);
+                    btn.disabled = false;
+                    btn.innerText = "Finalizar Triagem";
+                }
+            } catch (error) {
+                alert("Erro ao conectar com o servidor.");
+                btn.disabled = false;
+            }
+        }
+
+        function exibirSucesso(res) {
+            const cor = res.prioridade === 'VERMELHO' ? '#dc3545' : (res.prioridade === 'AMARELO' ? '#ffc107' : '#28a745');
+
+            document.querySelector('.card').innerHTML = `
+                <div class="resultado">
+                    <h1 style="color: #28a745;">Triagem Concluída</h1>
+                    <p>Paciente classificado com sucesso!</p>
+                    <div class="badge-prioridade" style="background-color: ${cor}; color: ${res.prioridade === 'AMARELO' ? '#000' : '#fff'}">
+                        PRIORIDADE: ${res.prioridade}
+                    </div>
+                    <p style="font-size: 1.2em;">Sua senha é:</p>
+                    <div style="font-size: 60px; font-weight: 800; margin: 10px 0; color: #333;">${res.senha}</div>
+                    <p style="color: #666;">Aguarde ser chamado pelo painel.</p>
+                    <button onclick="window.location.href='index.html'" style="margin-top:20px; max-width: 300px;">Voltar para Início Agora</button>
+                </div>
+            `;
+        }
+
+        window.onload = renderizarEtapa;
+    </script>
+</body>
+</html>

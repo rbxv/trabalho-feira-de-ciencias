@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Médicos - VitaTriagem</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: block !important;
+            min-height: 100vh;
+            padding: 0 !important;
+            background: #f0f4f8;
+        }
+        .page-shell {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+        .page-header {
+            background: linear-gradient(135deg, #0f766e 0%, #155e75 100%);
+            color: #fff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 24px rgba(15, 118, 110, 0.18);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .brand-mark {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .brand-name {
+            font-size: 30px;
+            font-weight: 700;
+            margin: 0;
+            color: #fff;
+            line-height: 1;
+        }
+        .brand-sub {
+            margin: 4px 0 0;
+            font-size: 12px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.85);
+        }
+        .page-header h1 {
+            margin: 8px 0 6px;
+            font-size: 30px;
+            line-height: 1.2;
+            color: #fff;
+        }
+        .page-header p {
+            margin: 0;
+            color: rgba(255,255,255,0.92);
+            font-size: 14px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .top-actions-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .top-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all .2s ease;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: #0f766e; color: #fff; }
+        .btn-primary:hover { background: #0d665f; }
+        .btn-secondary { background: #e8eef6; color: #1f2937; }
+        .btn-secondary:hover { background: #dbe5f1; }
+        .btn-danger { background: #fee2e2; color: #b91c1c; }
+        .btn-danger:hover { background: #fecaca; }
+        .btn-sm { padding: 8px 12px; font-size: 13px; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 380px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        .panel {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            padding: 22px;
+        }
+        .panel h3 {
+            margin: 0 0 6px;
+            color: #0f766e;
+            font-size: 20px;
+            text-align: left;
+        }
+        .panel .panel-sub {
+            margin: 0 0 18px;
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .form-grid { display: grid; gap: 14px; }
+        .field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #374151;
+        }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 12px 12px;
+            border: 1px solid #d7e1ea;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fff;
+            color: #1f2937;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: none;
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.08);
+        }
+        .field textarea { min-height: 90px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+        .form-actions .btn { flex: 1; min-width: 140px; }
+        .helper-text { font-size: 12px; color: #6b7280; margin-top: 6px; line-height: 1.4; }
+
+        .list-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .list-header-left h3 { margin: 0 0 4px; }
+        .list-header-left p { margin: 0; color: #6b7280; font-size: 13px; }
+        .search-wrap { width: min(320px, 100%); }
+        .search-wrap input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1px solid #d7e1ea;
+            font-size: 14px;
+            background: #fff;
+        }
+        .search-wrap input:focus {
+            outline: none;
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.08);
+        }
+
+        .table-wrap { overflow: auto; border: 1px solid #e5edf3; border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; min-width: 760px; background: #fff; }
+        th, td { padding: 12px 10px; border-bottom: 1px solid #eef2f6; text-align: left; font-size: 13px; vertical-align: middle; }
+        th {
+            background: #f7fafc;
+            color: #475569;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        tr:hover td { background: #fbfdff; }
+        .muted { color: #6b7280; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .badge.plantao { background: #dcfce7; color: #166534; }
+        .badge.pausa { background: #fef3c7; color: #92400e; }
+        .badge.ausente { background: #fee2e2; color: #991b1b; }
+        .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .empty-state {
+            padding: 28px 18px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            background: #fff;
+        }
+        .empty-state strong { display: block; color: #374151; margin-bottom: 4px; }
+
+        .msg {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            display: none;
+            line-height: 1.4;
+        }
+        .msg.ok { display: block; background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; }
+        .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+        @media (max-width: 1080px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 700px) {
+            .page-shell { padding: 16px 14px 28px; }
+            .page-header { padding: 22px 16px; }
+            .page-header h1 { font-size: 24px; }
+            .brand-name { font-size: 26px; }
+            .form-row { grid-template-columns: 1fr; }
+            .top-actions { flex-direction: column; align-items: stretch; }
+            .top-actions-left, .top-actions-right { width: 100%; }
+            .top-actions-left .btn, .top-actions-right .btn { width: 100%; }
+            .search-wrap { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="brand">
+                <div class="brand-mark">+</div>
+                <div style="text-align:left;">
+                    <p class="brand-name">VitaTriagem</p>
+                    <p class="brand-sub">Sistema de Triagem</p>
+                </div>
+            </div>
+            <h1>Gestão de Médicos</h1>
+            <p>Cadastre profissionais, defina especialidades e organize a equipe de plantão.</p>
+        </header>
+
+        <div class="top-actions">
+            <div class="top-actions-left">
+                <a href="index.html" class="btn btn-secondary">← Voltar ao Início</a>
+            </div>
+            <div class="top-actions-right">
+                <a href="plantao.html" class="btn btn-primary">Ver Plantão</a>
+            </div>
+        </div>
+
+        <div class="layout">
+            <section class="panel">
+                <h3 id="formTitle">Adicionar novo médico</h3>
+                <p class="panel-sub">Preencha os dados do profissional. Os campos com * são obrigatórios.</p>
+
+                <form id="medicoForm" class="form-grid">
+                    <input type="hidden" id="medicoId">
+
+                    <div class="field">
+                        <label for="nome">Nome completo *</label>
+                        <input id="nome" type="text" placeholder="Ex.: Dra. Ana Souza" required maxlength="80">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="crm">CRM / Registro</label>
+                            <input id="crm" type="text" placeholder="Ex.: CRM-SP 123456" maxlength="30">
+                        </div>
+                        <div class="field">
+                            <label for="especialidade">Especialidade / Área *</label>
+                            <input id="especialidade" type="text" placeholder="Ex.: Clínica Geral" required maxlength="60">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="sala">Sala / Consultório</label>
+                            <input id="sala" type="text" placeholder="Ex.: Sala 02" maxlength="30">
+                        </div>
+                        <div class="field">
+                            <label for="turno">Turno</label>
+                            <select id="turno">
+                                <option value="Manhã">Manhã</option>
+                                <option value="Tarde">Tarde</option>
+                                <option value="Noite">Noite</option>
+                                <option value="Integral">Integral</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="status">Status inicial</label>
+                            <select id="status">
+                                <option value="plantao">Em plantão</option>
+                                <option value="pausa">Em pausa</option>
+                                <option value="ausente">Ausente</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="telefone">Telefone / Ramal</label>
+                            <input id="telefone" type="text" placeholder="Ex.: (11) 99999-0000" maxlength="30">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">E-mail (opcional)</label>
+                        <input id="email" type="email" placeholder="Ex.: ana.souza@hospital.com" maxlength="100">
+                    </div>
+
+                    <div class="field">
+                        <label for="observacoes">Observações</label>
+                        <textarea id="observacoes" placeholder="Ex.: Responsável pela triagem clínica / atendimento adulto." maxlength="200"></textarea>
+                        <div class="helper-text">Dica: use este campo para informações úteis ao plantão (Área de atuação, cobertura, etc.).</div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="btnSalvar">Salvar médico</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelar" style="display:none;">Cancelar edição</button>
+                    </div>
+                    <div id="formMsg" class="msg"></div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="list-header">
+                    <div class="list-header-left">
+                        <h3>Médicos cadastrados</h3>
+                        <p>Gerencie a equipe e mantenha o plantão atualizado.</p>
+                    </div>
+                    <div class="search-wrap">
+                        <input id="busca" type="text" placeholder="Buscar por nome, especialidade ou CRM...">
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Especialidade</th>
+                                <th>CRM</th>
+                                <th>Sala</th>
+                                <th>Turno</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="medicosTbody">
+                            <tr><td colspan="7" class="empty-state">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.location.protocol === 'file:' || window.location.origin === 'null')
+            ? 'http://localhost:8080'
+            : window.location.origin;
+
+        let medicos = [];
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showMsg(text, type) {
+            const el = document.getElementById('formMsg');
+            el.className = 'msg ' + (type || '');
+            el.textContent = text;
+            el.style.display = text ? 'block' : 'none';
+        }
+
+        function statusBadge(status) {
+            const map = {
+                plantao: ['Em plantão', 'plantao'],
+                pausa: ['Em pausa', 'pausa'],
+                ausente: ['Ausente', 'ausente']
+            };
+            const item = map[status] || ['Ausente', 'ausente'];
+            return `<span class="badge ${item[1]}">${item[0]}</span>`;
+        }
+
+        function normalizeStatus(status) {
+            const s = String(status || '').trim().toLowerCase();
+            if (['plantao', 'em plantao', 'em_plantao', 'ativo', 'disponivel', 'disponível'].includes(s)) return 'plantao';
+            if (['pausa', 'em pausa', 'em_pausa', 'intervalo'].includes(s)) return 'pausa';
+            return 'ausente';
+        }
+
+        function limparFormulario() {
+            document.getElementById('medicoId').value = '';
+            document.getElementById('medicoForm').reset();
+            document.getElementById('status').value = 'plantao';
+            document.getElementById('turno').value = 'Manhã';
+            document.getElementById('formTitle').textContent = 'Adicionar novo médico';
+            document.getElementById('btnSalvar').textContent = 'Salvar médico';
+            document.getElementById('btnCancelar').style.display = 'none';
+            showMsg('', '');
+        }
+
+        function preencherFormulario(medico) {
+            document.getElementById('medicoId').value = medico.id;
+            document.getElementById('nome').value = medico.nome || '';
+            document.getElementById('crm').value = medico.crm || '';
+            document.getElementById('especialidade').value = medico.especialidade || '';
+            document.getElementById('sala').value = medico.sala || '';
+            document.getElementById('turno').value = medico.turno || 'Manhã';
+            document.getElementById('status').value = normalizeStatus(medico.status);
+            document.getElementById('telefone').value = medico.telefone || '';
+            document.getElementById('email').value = medico.email || '';
+            document.getElementById('observacoes').value = medico.observacoes || '';
+            document.getElementById('formTitle').textContent = 'Editar médico';
+            document.getElementById('btnSalvar').textContent = 'Atualizar médico';
+            document.getElementById('btnCancelar').style.display = 'inline-flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getFormData() {
+            return {
+                id: document.getElementById('medicoId').value ? Number(document.getElementById('medicoId').value) : undefined,
+                nome: document.getElementById('nome').value.trim(),
+                crm: document.getElementById('crm').value.trim(),
+                especialidade: document.getElementById('especialidade').value.trim(),
+                sala: document.getElementById('sala').value.trim(),
+                turno: document.getElementById('turno').value,
+                status: document.getElementById('status').value,
+                telefone: document.getElementById('telefone').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                observacoes: document.getElementById('observacoes').value.trim()
+            };
+        }
+
+        function validar(dados) {
+            if (!dados.nome) return 'Informe o nome do médico.';
+            if (!dados.especialidade) return 'Informe a especialidade/Área.';
+            if (dados.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email)) return 'E-mail inválido.';
+            return '';
+        }
+
+        async function carregar() {
+            const tbody = document.getElementById('medicosTbody');
+            try {
+                const resp = await fetch(API_URL + '/api/medicos');
+                if (!resp.ok) throw new Error('Falha ao carregar médicos (HTTP ' + resp.status + ')');
+                const data = await resp.json();
+                medicos = Array.isArray(data) ? data : [];
+                render();
+            } catch (err) {
+                console.error(err);
+                showMsg(err.message || 'Erro ao carregar médicos.', 'err');
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><strong>Não foi possível carregar os médicos.</strong><br>Verifique se o servidor está rodando em <code>http://localhost:8080</code> e atualize a página (Ctrl+F5).</td></tr>';
+            }
+        }
+
+        function render() {
+            const tbody = document.getElementById('medicosTbody');
+            const q = document.getElementById('busca').value.trim().toLowerCase();
+            const lista = medicos
+                .slice()
+                .sort((a, b) => String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR'))
+                .filter(m => {
+                    if (!q) return true;
+                    const texto = [m.nome, m.especialidade, m.crm, m.sala, m.turno].map(v => String(v || '').toLowerCase()).join(' ');
+                    return texto.includes(q);
+                });
+
+            if (lista.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><strong>Nenhum médico encontrado.</strong>Cadastre um novo profissional no formulário ao lado.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = lista.map(m => `
+                <tr>
+                    <td>
+                        <strong>${escapeHtml(m.nome || '-')}</strong>
+                        ${m.observacoes ? `<div class="muted" style="margin-top:4px; max-width:260px;">${escapeHtml(m.observacoes)}</div>` : ''}
+                    </td>
+                    <td>${escapeHtml(m.especialidade || '-')}</td>
+                    <td>${escapeHtml(m.crm || '-')}</td>
+                    <td>${escapeHtml(m.sala || '-')}</td>
+                    <td>${escapeHtml(m.turno || '-')}</td>
+                    <td>${statusBadge(normalizeStatus(m.status))}</td>
+                    <td>
+                        <div class="row-actions">
+                            <button class="btn btn-secondary btn-sm" data-action="editar" data-id="${m.id}">Editar</button>
+                            <button class="btn btn-danger btn-sm" data-action="excluir" data-id="${m.id}">Excluir</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function salvarMedico(payload, id) {
+            const isEdit = !!id;
+            const url = isEdit ? `${API_URL}/api/medicos/${id}` : `${API_URL}/api/medicos`;
+            const method = isEdit ? 'PUT' : 'POST';
+            const resp = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.erro || 'Erro ao salvar médico.');
+            return data;
+        }
+
+        async function excluirMedico(id) {
+            const resp = await fetch(`${API_URL}/api/medicos/${id}`, { method: 'DELETE' });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.erro || 'Erro ao excluir médico.');
+            return data;
+        }
+
+        document.getElementById('busca').addEventListener('input', render);
+
+        document.getElementById('btnCancelar').addEventListener('click', limparFormulario);
+
+        document.getElementById('medicoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const dados = getFormData();
+            const erro = validar(dados);
+            if (erro) {
+                showMsg(erro, 'err');
+                return;
+            }
+
+            const id = dados.id;
+            const payload = { ...dados };
+            delete payload.id;
+
+            const btn = document.getElementById('btnSalvar');
+            btn.disabled = true;
+            btn.textContent = 'Salvando...';
+
+            try {
+                await salvarMedico(payload, id);
+                showMsg(id ? 'Médico atualizado com sucesso.' : 'Médico cadastrado com sucesso.', 'ok');
+                await carregar();
+                if (!id) {
+                    document.getElementById('medicoForm').reset();
+                    document.getElementById('status').value = 'plantao';
+                    document.getElementById('turno').value = 'Manhã';
+                } else {
+                    limparFormulario();
+                    showMsg('Médico atualizado com sucesso.', 'ok');
+                }
+            } catch (err) {
+                console.error(err);
+                showMsg(err.message || 'Erro ao salvar médico.', 'err');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = document.getElementById('medicoId').value ? 'Atualizar médico' : 'Salvar médico';
+            }
+        });
+
+        document.getElementById('medicosTbody').addEventListener('click', async (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const id = Number(btn.dataset.id);
+            const medico = medicos.find(m => Number(m.id) === id);
+            if (!medico) return;
+
+            const action = btn.dataset.action;
+            if (action === 'editar') {
+                preencherFormulario(medico);
+                showMsg('Editando cadastro de ' + (medico.nome || 'médico') + '.', 'ok');
+                return;
+            }
+
+            if (action === 'excluir') {
+                const ok = confirm(`Deseja remover ${medico.nome || 'este médico'}?`);
+                if (!ok) return;
+                try {
+                    await excluirMedico(id);
+                    await carregar();
+                    showMsg('Médico removido com sucesso.', 'ok');
+                    if (Number(document.getElementById('medicoId').value) === id) limparFormulario();
+                } catch (err) {
+                    console.error(err);
+                    showMsg(err.message || 'Erro ao remover médico.', 'err');
+                }
+            }
+        });
+
+        carregar();
+    </script>
+</body>
+</html>

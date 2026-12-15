@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleção de Sintomas - VitaTriagem</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg: #f4f8fc;
+            --ink: #17324d;
+            --muted: #5d7186;
+            --line: #d9e5f2;
+            --blue: #1f6fb2;
+            --blue-dark: #155a93;
+            --soft: #edf5fd;
+            --ok: #1f9d63;
+            --danger: #d9534f;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+        .page-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+        .page-header {
+            background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+            color: #fff;
+            border-radius: 16px;
+            padding: 28px 28px;
+            box-shadow: 0 8px 24px rgba(26, 115, 232, 0.20);
+            margin-bottom: 20px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .brand-mark {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .eyebrow {
+            margin: 0 0 6px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.88);
+        }
+        .page-header h1 {
+            margin: 0 0 6px;
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #fff;
+        }
+        .page-header p.subtitle {
+            margin: 0;
+            font-size: 15px;
+            color: rgba(255,255,255,0.92);
+            line-height: 1.5;
+        }
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        .btn-secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+        .btn-secondary:hover { background: #f7fbff; }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dfeaf5;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 10px 28px rgba(19, 53, 88, 0.08);
+        }
+        .greeting {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e6eef7;
+            flex-wrap: wrap;
+        }
+        .greeting h2 {
+            margin: 0 0 6px;
+            font-size: 24px;
+            color: #16324b;
+        }
+        .greeting p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.5;
+            font-size: 15px;
+        }
+        .patient-badge {
+            background: #eef6ff;
+            color: #1a5fa3;
+            border: 1px solid #d5e8fa;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label.section-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #25445f;
+            font-size: 15px;
+        }
+        .hint {
+            margin: -4px 0 12px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .lista-opcoes {
+            max-height: 340px;
+            overflow-y: auto;
+            border: 1px solid #d7e4f2;
+            border-radius: 12px;
+            padding: 8px 14px;
+            background: #fbfdff;
+        }
+        .item-opcao {
+            padding: 12px 4px;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            color: #24445f;
+        }
+        .item-opcao:last-child { border-bottom: none; }
+        .item-opcao input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--blue);
+            flex-shrink: 0;
+        }
+        .item-opcao label { cursor: pointer; line-height: 1.4; }
+        .loading-sintomas {
+            padding: 18px 4px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .erro-sintomas {
+            padding: 14px;
+            color: #a94442;
+            background: #fff5f5;
+            border: 1px solid #f2dede;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .outro-wrap {
+            margin-top: 14px;
+            padding: 14px;
+            background: #f8fbff;
+            border: 1px solid #e3edf7;
+            border-radius: 10px;
+        }
+        .outro-wrap .item-opcao { padding: 0; border: none; margin-bottom: 10px; }
+        .outro-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cfdeec;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--ink);
+            background: #fff;
+        }
+        .outro-input:focus {
+            outline: none;
+            border-color: #8eb5d8;
+            box-shadow: 0 0 0 4px rgba(31, 111, 178, 0.08);
+        }
+        .outro-input:disabled {
+            background: #f3f6f9;
+            color: #8a98a8;
+            cursor: not-allowed;
+        }
+
+        .dor-wrap {
+            max-width: 260px;
+        }
+        .dor-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cfdeec;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            color: var(--ink);
+            background: #fbfdff;
+        }
+        .dor-input:focus {
+            outline: none;
+            border-color: #8eb5d8;
+            box-shadow: 0 0 0 4px rgba(31, 111, 178, 0.08);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #e6eef7;
+            flex-wrap: wrap;
+        }
+        .form-actions .btn { min-width: 160px; justify-content: center; }
+
+        .aviso-box {
+            background: #fffaf0;
+            border: 1px solid #f2e3b8;
+            color: #6a5a2a;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 18px;
+        }
+
+        .state-card {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .state-card h2 { margin: 0 0 10px; color: #16324b; }
+        .state-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+
+        /* Modal de sucesso */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 28px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #eafaf1;
+            color: #1f9d63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 16px;
+            font-weight: 800;
+        }
+        .modal-box h3 { margin: 0 0 8px; font-size: 24px; color: #16324b; }
+        .modal-box p { margin: 0 0 10px; color: var(--muted); line-height: 1.5; }
+        .senha-destaque {
+            display: inline-block;
+            margin: 10px 0 20px;
+            padding: 14px 28px;
+            background: #f0f7ff;
+            border: 2px solid #cfe3f8;
+            border-radius: 12px;
+            font-size: 36px;
+            font-weight: 800;
+            color: #155a93;
+            letter-spacing: 2px;
+        }
+        .modal-box .btn { width: 100%; justify-content: center; }
+
+        @media (max-width: 720px) {
+            .page-header { padding: 24px 20px; }
+            .page-header h1 { font-size: 26px; }
+            .card { padding: 22px 18px; }
+            .form-actions { flex-direction: column-reverse; }
+            .form-actions .btn { width: 100%; }
+            .dor-wrap { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="brand">
+                <div class="brand-mark">+</div>
+                <div>
+                    <p class="eyebrow">Atendimento inicial</p>
+                    <h1>VitaTriagem</h1>
+                </div>
+            </div>
+            <p class="subtitle">Selecione seus sintomas para que possamos direcionar seu atendimento com segurança.</p>
+        </header>
+
+        <div class="top-actions">
+            <a class="btn btn-secondary" href="index.html">← Voltar ao início</a>
+        </div>
+
+        <main class="card" id="conteudo-principal">
+            <div class="state-card">
+                <p class="loading-sintomas">Carregando...</p>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-sucesso" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="titulo-sucesso">
+            <div class="modal-icon">✓</div>
+            <h3 id="titulo-sucesso">Paciente registrado</h3>
+            <p>Seu atendimento foi registrado com sucesso. Guarde sua senha:</p>
+            <div class="senha-destaque" id="senha-gerada">---</div>
+            <p style="font-size: 13px; margin-bottom: 18px;">Acompanhe a chamada no painel de senhas.</p>
+            <button class="btn btn-primary" onclick="irParaPainel()">Ver painel de senhas</button>
+        </div>
+    </div>
+
+    <script>
+        const nome = sessionStorage.getItem('pacienteNome');
+        const idade = sessionStorage.getItem('pacienteIdade');
+        const genero = sessionStorage.getItem('pacienteGenero');
+
+        function escaparHtml(texto) {
+            return String(texto ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function mostrarEstadoSemCadastro() {
+            document.getElementById('conteudo-principal').innerHTML = `
+                <div class="state-card">
+                    <h2>Dados do paciente não encontrados</h2>
+                    <p>Para continuar, informe primeiro o nome, a idade e o gênero na tela inicial.</p>
+                    <a class="btn btn-primary" href="index.html">Voltar para o início</a>
+                </div>
+            `;
+        }
+
+        function renderizarFormulario() {
+            const nomeSeguro = escaparHtml(nome);
+            const idadeNum = Number(idade);
+            const idadeTexto = Number.isFinite(idadeNum) ? `${idadeNum} ${idadeNum === 1 ? 'ano' : 'anos'}` : '';
+            const generoTexto = genero ? escaparHtml(genero) : '';
+
+            document.getElementById('conteudo-principal').innerHTML = `
+                <div class="greeting">
+                    <div>
+                        <h2>Olá, ${nomeSeguro}</h2>
+                        <p>Informe seus sintomas principais para registrar seu atendimento.</p>
+                    </div>
+                    <div class="patient-badge">${[idadeTexto, generoTexto].filter(Boolean).join(' • ')}</div>
+                </div>
+
+                <form id="form-sintomas" novalidate>
+                    <div class="form-group">
+                        <label class="section-label" for="lista-sintomas">Selecione seu(s) sintoma(s) principal(is)</label>
+                        <p class="hint">Você pode marcar mais de uma opção.</p>
+                        <div id="lista-sintomas" class="lista-opcoes">
+                            <div class="loading-sintomas">Carregando sintomas...</div>
+                        </div>
+
+                        <div class="outro-wrap">
+                            <div class="item-opcao">
+                                <input type="checkbox" id="check-outro" onchange="toggleOutro()">
+                                <label for="check-outro"><strong>Outro sintoma (não listado acima)</strong></label>
+                            </div>
+                            <input type="text" id="outro-sintoma" class="outro-input" placeholder="Descreva seu sintoma aqui..." disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="section-label" for="nivel-dor">Nível de dor (0 a 10)</label>
+                        <p class="hint">0 = sem dor, 10 = pior dor possível.</p>
+                        <div class="dor-wrap">
+                            <input type="number" id="nivel-dor" class="dor-input" min="0" max="10" value="0" inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <div class="aviso-box">
+                        Em caso de emergência com risco imediato à vida, procure o atendimento de urgência imediatamente.
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="voltarInicio()">Voltar</button>
+                        <button type="submit" id="btn-confirmar" class="btn btn-primary">Confirmar</button>
+                    </div>
+                </form>
+            `;
+
+            document.getElementById('form-sintomas').addEventListener('submit', registrarPaciente);
+            carregarSintomas();
+        }
+
+        function voltarInicio() {
+            window.location.href = 'index.html';
+        }
+
+        function toggleOutro() {
+            const campo = document.getElementById('outro-sintoma');
+            const marcado = document.getElementById('check-outro').checked;
+            campo.disabled = !marcado;
+            if (marcado) {
+                campo.focus();
+            } else {
+                campo.value = '';
+            }
+        }
+
+        async function carregarSintomas() {
+            const container = document.getElementById('lista-sintomas');
+            try {
+                const response = await fetch('/api/sintomas');
+                if (!response.ok) {
+                    throw new Error('Falha ao carregar sintomas.');
+                }
+                const sintomas = await response.json();
+
+                if (!Array.isArray(sintomas) || sintomas.length === 0) {
+                    container.innerHTML = '<div class="loading-sintomas">Nenhum sintoma cadastrado no momento. Use a opção "Outro sintoma" abaixo.</div>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                sintomas.forEach((s) => {
+                    const nomeSintoma = String(s.nome ?? '').trim();
+                    if (!nomeSintoma) return;
+                    const prioridade = Number(s.prioridade ?? 0);
+                    const id = `sintoma-${s.id ?? nomeSintoma.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+
+                    const div = document.createElement('div');
+                    div.className = 'item-opcao';
+
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.id = id;
+                    input.name = 'sintoma';
+                    input.value = nomeSintoma;
+                    input.dataset.prioridade = String(Number.isFinite(prioridade) ? prioridade : 0);
+
+                    const label = document.createElement('label');
+                    label.htmlFor = id;
+                    label.textContent = nomeSintoma;
+
+                    div.appendChild(input);
+                    div.appendChild(label);
+                    container.appendChild(div);
+                });
+
+                if (!container.children.length) {
+                    container.innerHTML = '<div class="loading-sintomas">Nenhum sintoma disponível. Use a opção "Outro sintoma" abaixo.</div>';
+                }
+            } catch (error) {
+                console.error('Erro ao carregar sintomas:', error);
+                container.innerHTML = '<div class="erro-sintomas">Não foi possível carregar a lista de sintomas. Você ainda pode descrever seu sintoma em "Outro sintoma".</div>';
+            }
+        }
+
+        function obterSintomasSelecionados() {
+            const selecionados = Array.from(document.querySelectorAll('input[name="sintoma"]:checked'))
+                .map((el) => el.value.trim())
+                .filter(Boolean);
+
+            const checkOutro = document.getElementById('check-outro');
+            const campoOutro = document.getElementById('outro-sintoma');
+            if (checkOutro.checked) {
+                const outro = campoOutro.value.trim();
+                if (outro) {
+                    selecionados.push(outro);
+                }
+            }
+
+            return [...new Set(selecionados)];
+        }
+
+        async function registrarPaciente(event) {
+            event.preventDefault();
+
+            const botao = document.getElementById('btn-confirmar');
+            const sintomas = obterSintomasSelecionados();
+            const dorRaw = document.getElementById('nivel-dor').value;
+            const nivelDor = Number(dorRaw);
+
+            if (sintomas.length === 0) {
+                const checkOutro = document.getElementById('check-outro');
+                const campoOutro = document.getElementById('outro-sintoma');
+                if (checkOutro.checked && !campoOutro.value.trim()) {
+                    alert('Descreva o seu sintoma no campo "Outro sintoma".');
+                    campoOutro.focus();
+                    return;
+                }
+                alert('Selecione pelo menos um sintoma para continuar.');
+                return;
+            }
+
+            if (!Number.isFinite(nivelDor) || nivelDor < 0 || nivelDor > 10) {
+                alert('Informe um nível de dor válido entre 0 e 10.');
+                return;
+            }
+
+            const payload = {
+                nome: String(nome).trim(),
+                idade: Number(idade),
+                genero: String(genero),
+                sintomas,
+                nivelDor
+            };
+
+            botao.disabled = true;
+            botao.textContent = 'Registrando...';
+
+            try {
+                const response = await fetch('/api/paciente', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok || !data.ok) {
+                    const detalhe = data && data.detalhe ? `\n\nDetalhe: ${data.detalhe}` : '';
+                    alert((data.erro || data.error || 'Erro ao registrar paciente.') + detalhe);
+                    return;
+                }
+
+                sessionStorage.setItem('pacienteId', String(data.id ?? ''));
+                sessionStorage.setItem('pacienteNome', String(data.nome ?? payload.nome));
+                sessionStorage.setItem('senha', String(data.senha ?? ''));
+                sessionStorage.setItem('prioridade', String(data.prioridade ?? ''));
+                // Mantém compatibilidade com a tela de triagem, caso seja usada no fluxo.
+                sessionStorage.setItem('pacienteSintomas', JSON.stringify(sintomas));
+                sessionStorage.setItem('pacienteNivelDor', String(nivelDor));
+
+                document.getElementById('senha-gerada').textContent = data.senha ? String(data.senha) : '---';
+                const modal = document.getElementById('modal-sucesso');
+                modal.style.display = 'flex';
+                modal.setAttribute('aria-hidden', 'false');
+            } catch (error) {
+                console.error('Erro ao registrar paciente:', error);
+                alert('Erro ao conectar com o servidor.');
+            } finally {
+                botao.disabled = false;
+                botao.textContent = 'Confirmar';
+            }
+        }
+
+        function irParaPainel() {
+            window.location.href = 'senhas.html';
+        }
+
+        if (!nome || idade === null || idade === '' || !genero) {
+            mostrarEstadoSemCadastro();
+        } else {
+            renderizarFormulario();
+        }
+    </script>
+</body>
+</html>
